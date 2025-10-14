@@ -21,7 +21,8 @@ body {
   height: 100vh;
   display: flex;
   flex-direction: column;
-  width: 1200px;
+  max-width: 1200px;
+  min-width: 1000px;
   /* Remove max-width constraint and auto margins */
   /* max-width: 100%; */
   /* margin: 0 auto; */
@@ -110,7 +111,7 @@ body {
   padding: 15px;
   background-color: white;
   border-radius: 10px;
-  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 -2px 10px rgba(32, 32, 32, 0.1);
   /* Add max-width for larger screens */
   max-width: 1200px;
   margin-left: auto;
@@ -171,6 +172,7 @@ body {
   text-align: center;
   color: #666;
   padding: 40px 20px;
+  margin-top: 25%;
 }
 
 .empty-subtitle {
@@ -202,6 +204,8 @@ body {
 @media (min-width: 769px) {
   .app {
     padding: 20px;
+    max-width: 700px;
+    min-width: none;
   }
   
   .header {
@@ -243,6 +247,8 @@ body {
 @media (max-width: 768px) {
   .app {
     padding: 5px;
+    max-width: 700px;
+    min-width: none;
   }
   
   .header {
