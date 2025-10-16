@@ -9,12 +9,12 @@ const getCurrentTenant = () => {
 const api = axios.create({
   baseURL: (() => {
     // let tenant = getCurrentTenant();
-    if (process.env.VITE_ENV === 'dev') {
+    if (import.meta.env.VITE_ENV === 'dev') {
     //   if (tenant == 'test') {
     //     tenant = 'test.inksuite';
     //   }
       return `https://chat.dev.usetz.com/api/`;
-    } else if (process.env.REACT_APP_ENV === 'prod') {
+    } else if (import.meta.env.VITE_ENV === 'prod') {
       return `https://chat.usetz.com/api/`;
     } else {
       return `http://localhost:8000/api/`;
@@ -24,3 +24,5 @@ const api = axios.create({
     'Content-Type': 'application/json',
   },
 });
+
+export default api;

@@ -17,13 +17,30 @@ function App() {
     scrollToBottom();
   }, [messages]);
 
-//   // Optional: only if your Django API uses CSRF with session auth (same-origin)
-// function getCookie(name) {
-//   const value = `; ${document.cookie}`;
-//   const parts = value.split(`; ${name}=`);
-//   if (parts.length === 2) return parts.pop().split(';').shift();
-//   return null;
-// }
+function getOutputText(data) {
+  // Responses API shape
+  if (data?.object === "response" && Array.isArray(data.output)) {
+    for (const item of data.output) {
+      if (item.type === "message") {
+        for (const content of item.content || []) {
+          if (content.type === "output_text") {
+            return content.text;
+          }
+        }
+      }
+    }
+  }
+}
+
+function getSources(data) {
+  if (reply_content.annotations) {
+    return reply_content.annotations.map((ann, index) => (
+      <div key={index} className="source">
+        <strong>Source {index + 1}:</strong> {ann.text} (Page {ann.page_number})
+      </div>
+    ));
+  }
+}
 
 const sendMessage = async () => {
   if (!input.trim()) return;
@@ -36,27 +53,26 @@ const sendMessage = async () => {
   setIsLoading(true);
 
   try {
-    const res = await api.fetch('/api/chat/', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        // Include CSRF header only if your Django setup requires it:
-        // ...(getCookie('csrftoken') ? { 'X-CSRFToken': getCookie('csrftoken') } : {})
-      },
-      body: JSON.stringify({ message: userMessage.content })
+    const res = await api.post('/chat/', {
+      message: userMessage.content
     });
 
     // Non-2xx -> throw with status info
-    if (!res.ok) {
+    if (!res.status || res.status < 200 || res.status >= 300) {
       const maybeJson = await res.json().catch(() => null);
       const serverMsg = maybeJson?.error || `HTTP ${res.status}`;
       throw new Error(serverMsg);
     }
 
-    const data = await res.json();
+    const data = await res.data;
+    console.log('API response data:', data);
+    const reply_content = getOutputText(data)
+    // sources = getSources(data)
+    // reply_with_sources = reply_content.text + (sources ? (<div className="sources">{sources}</div>) : '')
+
     const assistantMessage = {
       role: 'assistant',
-      content: data.reply ?? '(No reply received)'
+      content: (reply_content) ?? '(No reply received)'
     };
     setMessages(prev => [...prev, assistantMessage]);
 

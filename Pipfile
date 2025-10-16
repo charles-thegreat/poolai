@@ -5,11 +5,12 @@ name = "pypi"
 
 [packages]
 django = "5.2.7"
-django-rest-framework = "3.16.1"
+django-rest-framework = "*"
 django-tenants = "*"
 django-ratelimit = "*"
 openai = "*"
 psycopg2 = "*"
+django-cors-headers = "*"
 
 [dev-packages]
 

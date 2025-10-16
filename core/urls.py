@@ -29,5 +29,5 @@ urlpatterns = [
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('api/chat/', ChatView.as_view, name = 'chat'),  # Include chat app URLs
+    path('api/chat/', ChatView.as_view(), name = 'chat'),  # Include chat app URLs
 ]

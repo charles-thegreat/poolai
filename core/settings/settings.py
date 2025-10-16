@@ -39,7 +39,9 @@ SHARED_APPS = (
     'core', # you must list the app where your tenant model resides in
     'drf_spectacular',
     # 'drf_spectacular_sidecar',
+    'rest_framework',
     'django.contrib.staticfiles',
+
 )
 
 TENANT_APPS = (
@@ -58,6 +60,7 @@ TENANT_DOMAIN_MODEL = "core.Domain"  # app.Model
 
 MIDDLEWARE = [
     'django_tenants.middleware.main.TenantMainMiddleware',
+    "corsheaders.middleware.CorsMiddleware", #must be high, not above tenant middleware but above common middleware
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -97,8 +100,8 @@ DATABASES = {
         'PORT': os.getenv("DB_PORT", "5432"),
         'USER': os.getenv("DB_USER", "postgres"),
         'PASSWORD': os.getenv("DB_PASSWORD", "password"),
-        'NAME': os.getenv("DB_NAME", "postgres"),
-        'SCHEMA': os.getenv("DB_SCHEMA", "poolai"),
+        'NAME': os.getenv("DB_NAME", "poolai"),
+        # 'SCHEMA': os.getenv("DB_SCHEMA", "poolai"),
         # 'OPTIONS': {
         #     'options': f'-c search_path={os.getenv("DB_SCHEMA", "poolai")}'
         # }
