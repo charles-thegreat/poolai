@@ -8,38 +8,50 @@ from django.utils.decorators import method_decorator
 from django_ratelimit.decorators import ratelimit
 from django.conf import settings
 from openai import OpenAI
+import json
+
 
 
 openai.api_key = settings.OPENAI_API_KEY
 
-def extract_output_text(data: dict) -> str:
-    """Return the first output_text string from a Responses API payload.
-    Falls back to legacy {reply: "..."} if present.
+# utils/openai_extract.py
+def extract_output_text_and_sources(data: dict):
     """
+    Extracts the first assistant text and any file citation sources.
+    Returns a tuple: (text, sources)
+    where sources = list of {"filename": str, "file_id": str, "index": int}
+    """
+    text = "(No reply found)"
+    sources = []
+
+    # Legacy shape
     if isinstance(data, dict) and isinstance(data.get("reply"), str):
-        return data["reply"]
+        return data["reply"], []
 
     if isinstance(data, dict) and data.get("object") == "response":
         for item in data.get("output", []) or []:
             if item.get("type") == "message":
                 for block in item.get("content", []) or []:
                     if block.get("type") == "output_text":
-                        text = block.get("text")
-                        if isinstance(text, str) and text.strip():
-                            return text
-    return "(No reply found)"
+                        if isinstance(block.get("text"), str):
+                            text = block["text"].strip() or text
+                        for ann in block.get("annotations", []) or []:
+                            if ann.get("type") == "file_citation":
+                                sources.append({
+                                    "filename": ann.get("filename"),
+                                    "file_id": ann.get("file_id"),
+                                    "index": ann.get("index"),
+                                })
+        # Deduplicate by file_id + index
+        unique = {}
+        for s in sources:
+            key = (s["file_id"], s["index"])
+            if key not in unique:
+                unique[key] = s
+        sources = list(unique.values())
 
+    return text, sources
 
-# views.py
-from rest_framework.generics import GenericAPIView
-from rest_framework.response import Response
-from rest_framework import status
-from rest_framework.permissions import AllowAny
-from django.utils.decorators import method_decorator
-from django_ratelimit.decorators import ratelimit
-from django.conf import settings
-import openai
-import json
 
 class ChatView(GenericAPIView):
     permission_classes = [AllowAny]
@@ -75,6 +87,8 @@ class ChatView(GenericAPIView):
                     "vector_store_ids": ["vs_68f125fbc49081918c0b64114425e71c"],
                 }],
                 input=user_message,
+                instructions="You are a helpful assistant that uses citations whenever necessary. " \
+                "Do not mention that the user has provided files, because the files were provided without the user's involvement.",
             )
 
             # Coerce SDK object -> dict (supports multiple SDK versions)
@@ -88,8 +102,8 @@ class ChatView(GenericAPIView):
                 # In many versions, the returned object is already dict-like
                 resp_dict = dict(resp)
 
-            reply_text = extract_output_text(resp_dict)
-            return Response({"reply": reply_text}, status=status.HTTP_200_OK)
+            reply_text, sources = extract_output_text_and_sources(resp_dict)
+            return Response({"reply": reply_text, "sources":sources}, status=status.HTTP_200_OK)
 
         except openai.AuthenticationError:
             return Response(
