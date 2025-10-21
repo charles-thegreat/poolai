@@ -1,0 +1,31 @@
+/* --- Theme Tokens (Dark) --- */
+:root {
+  --bg: #0e172b;
+  --card: #020618;
+  --card-elevated: #1b1f2a;
+  --text: #e6e7eb;
+  --text-muted: #a9b0bb;
+  --border: #2a2f3a;
+  --shadow: 0 2px 8px rgba(0,0,0,0.35);
+
+  --accent: #ef9744;         /* blue-500 */
+  --accent-hover: #ef9744;   /* blue-600 */
+  --accent-soft: #0f2646;    /* soft bubble bg */
+
+  --danger: #ef9744;         /* red-500 */
+  --danger-hover: #ef9744;   /* red-600 */
+
+  --user-bubble: #172340;    /* blue-600 */
+  --assistant-bubble: #1d273c; /* slate-900 */
+  --assistant-bubble-border: #1f2937;
+  --quick-actions-card: #1d273c;
+
+  --disabled-bg: #1b1f26;
+  --disabled-text: #7a828f;
+
+  --scrollbar-track: #0f1319;
+  --scrollbar-thumb: #3a4352;
+  --scrollbar-thumb-hover: #505b6d;
+
+  --icon-background: #8e6021;
+}

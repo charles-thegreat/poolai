@@ -1,6 +1,11 @@
 import React, { useState, useRef, useEffect } from 'react';
 import './App.css';
+import './QuickActions.css';
+import './variables.css';
+import './Sidebar.css';
 import api from './api';
+import QuickActions from './QuickActions';
+import Sidebar from './Sidebar';
 
 function App() {
   const [messages, setMessages] = useState([]);
@@ -61,82 +66,136 @@ function App() {
 
   const clearChat = () => setMessages([]);
 
-  return (
-    <div className="app">
-      <div className="header">
-        <div>
-          <img src="/2510_Optus_Logo_Horizontal_Main.png" alt="Ops Sherpa Logo" className="logo" width={250} height={60}/>
-        </div>
-        <div className="title-container">
-          <h1 className="title">Ops Sherpa</h1>
-          <p className="subtitle">Carries the knowledge, lightens the load</p>
-        </div>
-        <button onClick={clearChat} className="clear-btn">+ New Conversation</button>
-      </div>
-
-      <div className="messages">
-        {messages.length === 0 && (
-          <div className="empty-state">
-            <p>Start a conversation with Ops Sherpa!</p>
-            <p className="empty-subtitle">
-              Can pull specs, data sheets, or warranty lanaguage from Optus docs, and give realtime assistance.
-            </p>
-          </div>
-        )}
-
-        {messages.map((message, index) => (
-          <div key={index} className={`message-container ${message.role}`}>
-            <div className={`message ${message.role === 'user' ? 'user-message' : 'assistant-message'}`}>
-              <div>{message.content}</div>
-
-              {/* Render sources (from backend) */}
-              {message.role === 'assistant' && Array.isArray(message.sources) && message.sources.length > 0 && (
-                <div className="sources">
-                  <div className="sources-title">Sources</div>
-                  <ul className="sources-list">
-                    {message.sources.map((s, i) => (
-                      <li key={`${s.file_id || 'file'}-${s.index ?? i}`}>
-                        <span className="source-filename">{s.filename || s.file_id || 'unknown'}</span>
-                        {typeof s.index === 'number' ? <span className="source-index"> (ref #{s.index})</span> : null}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </div>
-          </div>
-        ))}
-
-        {isLoading && (
-          <div className="message assistant-message">
-            <div className="typing">
-              Thinking<span className="typing-dots"><span>.</span><span>.</span><span>.</span></span>
-            </div>
-          </div>
-        )}
-        <div ref={messagesEndRef} />
-      </div>
-
-      <div className="input-area">
-        <input
-          type="text"
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          onKeyDown={handleKeyDown}
-          placeholder="Type a message..."
-          disabled={isLoading}
-          className="message-input"
+ return (
+  <div className="app">
+    {/* Header */}
+    <div className="header">
+      <div>
+        <img
+          src="/2510_Optus_Logo_Horizontal_Main.png"
+          alt="Ops Sherpa Logo"
+          className="logo"
+          width={250}
+          height={60}
         />
-        <button
-          onClick={sendMessage}
-          disabled={isLoading || !input.trim()}
-          className="send-btn"
-        >
-          Send
-        </button>
+      </div>
+      <div className="title-container">
+        <h1 className="title">Ops Sherpa</h1>
+        <p className="subtitle">Carries the knowledge, lightens the load</p>
+      </div>
+      <button onClick={clearChat} className="clear-btn">
+        + New Conversation
+      </button>
+    </div>
+
+    {/* Sidebar + Chat layout */}
+    <div className="content">
+      {/* Sidebar on the left */}
+      <Sidebar
+        onChange={(selectedIds) => {
+          console.log("Selected roles:", selectedIds);
+        }}
+      />
+
+      {/* Chat Pane */}
+      <div className="chat-pane">
+        <div className="messages">
+          {messages.length === 0 && (
+            <div className="empty-state">
+              <p>Start a conversation with Ops Sherpa!</p>
+              <p className="empty-subtitle">
+                Can pull specs, data sheets, or warranty language from Optus
+                docs, and give realtime assistance.
+              </p>
+            </div>
+          )}
+
+          {messages.map((message, index) => (
+            <div key={index} className={`message-container ${message.role}`}>
+              <div
+                className={`message ${
+                  message.role === "user"
+                    ? "user-message"
+                    : "assistant-message"
+                }`}
+              >
+                <div>{message.content}</div>
+
+                {/* Sources list */}
+                {message.role === "assistant" &&
+                  Array.isArray(message.sources) &&
+                  message.sources.length > 0 && (
+                    <div className="sources">
+                      <div className="sources-title">Sources</div>
+                      <ul className="sources-list">
+                        {message.sources.map((s, i) => (
+                          <li
+                            key={`${s.file_id || "file"}-${s.index ?? i}`}
+                          >
+                            <span className="source-filename">
+                              {s.filename || s.file_id || "unknown"}
+                            </span>
+                            {typeof s.index === "number" ? (
+                              <span className="source-index">
+                                {" "}
+                                (ref #{s.index})
+                              </span>
+                            ) : null}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+              </div>
+            </div>
+          ))}
+
+          {isLoading && (
+            <div className="message assistant-message">
+              <div className="typing">
+                Thinking
+                <span className="typing-dots">
+                  <span>.</span>
+                  <span>.</span>
+                  <span>.</span>
+                </span>
+              </div>
+            </div>
+          )}
+          <div ref={messagesEndRef} />
+        </div>
+
+        {/* Optional Quick Actions */}
+        <QuickActions
+          onPick={(text, action, opts) => {
+            setInput(text);
+            if (opts?.send) setTimeout(() => sendMessage(), 0);
+          }}
+        />
+
+        {/* Input area */}
+        <div className="input-area">
+          <input
+            type="text"
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            onKeyDown={handleKeyDown}
+            placeholder="Type a message..."
+            disabled={isLoading}
+            className="message-input"
+          />
+          <button
+            onClick={sendMessage}
+            disabled={isLoading || !input.trim()}
+            className="send-btn"
+          >
+            Send
+          </button>
+        </div>
       </div>
     </div>
-  );
+  </div>
+);
 }
 
 export default App;

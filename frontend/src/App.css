@@ -1,59 +1,46 @@
-/* App.css — Dark Mode */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+/* Layout wrapper for sidebar + chat */
+.content {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 14px;
+  /* height: calc(100vh - 100px); accounts for header height */
 }
 
-/* --- Theme Tokens (Dark) --- */
-:root {
-  --bg: #0e172b;
-  --card: #020618;
-  --card-elevated: #1b1f2a;
-  --text: #e6e7eb;
-  --text-muted: #a9b0bb;
-  --border: #2a2f3a;
-  --shadow: 0 2px 8px rgba(0,0,0,0.35);
-
-  --accent: #ef9744;         /* blue-500 */
-  --accent-hover: #ef9744;   /* blue-600 */
-  --accent-soft: #0f2646;    /* soft bubble bg */
-
-  --danger: #ef9744;         /* red-500 */
-  --danger-hover: #ef9744;   /* red-600 */
-
-  --user-bubble: #172340;    /* blue-600 */
-  --assistant-bubble: #0f172a; /* slate-900 */
-  --assistant-bubble-border: #1f2937;
-
-  --disabled-bg: #1b1f26;
-  --disabled-text: #7a828f;
-
-  --scrollbar-track: #0f1319;
-  --scrollbar-thumb: #3a4352;
-  --scrollbar-thumb-hover: #505b6d;
+html {
+  min-height: 100%;
+  height: auto;
+  background: var(--bg); /* paint bg on html as well */
 }
 
 body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background-color: var(--bg);
   color: var(--text);
-  height: 100vh;
-  /* Remove these - they're centering the content */
-  justify-content: center;
-  align-items: center;
+  min-height: 100%;
+  height: auto;
+  margin: 0;
+  background: var(--bg); /* html handles bg */
+  display: flow-root;       /* prevents top-margin collapse from first child */
+  /* remove these: */
+  /* justify-content: center; */
+  /* align-items: center; */
 }
 
 .app {
   padding: 10px;
-  height: 100vh;
+  min-height: 100dvh; /* dynamic vh handles mobile browser chrome */
+  height: auto;       /* allow growth */
   display: flex;
   flex-direction: column;
   max-width: 1200px;
   min-width: 1000px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -110,6 +97,7 @@ body {
   margin-left: auto;
   margin-right: auto;
   width: 100%;
+  position: relative;
 }
 
 .message {
@@ -298,3 +286,5 @@ body {
 /* Optional: auto-enable when OS is dark (keeps overrides easy)
 @media (prefers-color-scheme: dark) {
   :root { /* same tokens as above or overrides if needed */ 
+
+

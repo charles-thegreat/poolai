@@ -1,0 +1,161 @@
+/* Layout wrapper for sidebar + chat */
+.content {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 14px;
+  /* height: calc(100vh - 100px); accounts for header height */
+}
+
+/* Chat pane stretches and keeps your existing scroll area behavior */
+.chat-pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0; /* fix overflow */
+  position: relative;
+}
+
+/* Sidebar base */
+.sidebar {
+  background: var(--bg);
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0,0,0,.06);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  overflow: auto;
+  position: sticky;
+}
+
+/* Section headings */
+.sidebar-h1 {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.sidebar-subtitle {
+  font-size: 14px;
+  font-weight: 600;
+  opacity: .9;
+  margin-bottom: 8px;
+}
+
+/* Role list */
+.role-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.role-item {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 20px 1fr auto 18px; /* icon, name, badge, check */
+  align-items: center;
+  gap: 8px;
+  background: var(--bg);
+  border: 1px solid rgba(0,0,0,.06);
+  border-radius: 8px;
+  padding: 8px 10px;
+  cursor: pointer;
+  text-align: left;
+  transition: background 120ms ease, box-shadow 120ms ease, transform 120ms ease;
+}
+
+.role-item:hover,
+.role-item:focus-visible {
+  background: var(--clear-btn);
+  box-shadow: 0 4px 10px rgba(0,0,0,.06);
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.role-selected {
+  background: var(--clear-btn);
+  /* border-color: rgba(0, 102, 255, .25); */
+}
+
+.role-icon {
+  opacity: .7;
+}
+
+.role-icon.active {
+  opacity: 1;
+}
+
+.role-name {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.role-badge {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  text-transform: capitalize;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.badge-external {
+  background: var(--clear-btn);
+  border-color: #ffd480;
+}
+
+.badge-internal {
+  background: var(--clear-btn);
+  border-color: #bfe3bf;
+}
+
+/* .role-check {
+  font-weight: 700;
+  color: #2b6cb0;
+} */
+
+/* Recent chats */
+.recent-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.recent-item {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid rgba(0,0,0,.06);
+  border-radius: 8px;
+  padding: 8px 10px;
+  text-align: left;
+  cursor: default;
+}
+
+.recent-item:hover {
+  background: var(--clear-btn);
+}
+
+.recent-meta {
+  display: block;
+  font-size: 11px;
+  opacity: .7;
+  margin-top: 2px;
+}
+
+/* Make the layout stack on small screens */
+@media (max-width: 920px) {
+  .content {
+    grid-template-columns: 1fr;
+    grid-auto-rows: auto;
+    height: auto;
+  }
+  .sidebar {
+    order: 0;
+  }
+  .chat-pane {
+    order: 1;
+  }
+}
