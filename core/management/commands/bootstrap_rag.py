@@ -16,7 +16,7 @@ class Command(BaseCommand):
         # Create a vector store
         vs = client.vector_stores.create(name="pool-knowledge")
         # Upload files (PDFs, docs, etc.)
-        corpus_dir = os.path.join(os.path.dirname(settings.BASE_DIR), "corpus")
+        corpus_dir = os.path.join(os.path.dirname(settings.BASE_DIR), "corpus/txt_conversions")
         file_paths = []
         if os.path.isdir(corpus_dir):
             for root, _, files in os.walk(corpus_dir):

@@ -64,16 +64,22 @@ function App() {
   return (
     <div className="app">
       <div className="header">
-        <h1 className="title">Pool AI</h1>
-        <button onClick={clearChat} className="clear-btn">Clear</button>
+        <div>
+          <img src="/2510_Optus_Logo_Horizontal_Main.png" alt="Ops Sherpa Logo" className="logo" width={250} height={60}/>
+        </div>
+        <div className="title-container">
+          <h1 className="title">Ops Sherpa</h1>
+          <p className="subtitle">Carries the knowledge, lightens the load</p>
+        </div>
+        <button onClick={clearChat} className="clear-btn">+ New Conversation</button>
       </div>
 
       <div className="messages">
         {messages.length === 0 && (
           <div className="empty-state">
-            <p>Start a conversation with Pool AI!</p>
+            <p>Start a conversation with Ops Sherpa!</p>
             <p className="empty-subtitle">
-              Pool AI can help when a manager isn't available or if you just want a second opinion.
+              Can pull specs, data sheets, or warranty lanaguage from Optus docs, and give realtime assistance.
             </p>
           </div>
         )}

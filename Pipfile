@@ -11,6 +11,10 @@ django-ratelimit = "*"
 openai = "*"
 psycopg2 = "*"
 django-cors-headers = "*"
+pytesseract = "*"
+pillow = "*"
+pdf2image = "*"
+pdfminer-six = "*"
 
 [dev-packages]
 

@@ -84,11 +84,12 @@ class ChatView(GenericAPIView):
                 tools=[{
                     "type": "file_search",
                     "max_num_results": 20,
-                    "vector_store_ids": ["vs_68f125fbc49081918c0b64114425e71c"],
+                    "vector_store_ids": ["vs_68f7ae9adfe88191af0d158edb2d3629"],
                 }],
                 input=user_message,
-                instructions="You are a helpful assistant that uses citations whenever necessary. " \
-                "Do not mention that the user has provided files, because the files were provided without the user's involvement.",
+                instructions="You are a helpful assistant named Ops Sherpa that uses citations whenever necessary. " \
+                "Do not mention that the user has provided files, because the files were provided without the user's involvement." \
+                "Assume all questions are related to pool equipment and installation. Assume the user always wants you to refer to the files provided." \
             )
 
             # Coerce SDK object -> dict (supports multiple SDK versions)
