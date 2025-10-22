@@ -1,7 +1,7 @@
 {
     "_meta": {
         "hash": {
-            "sha256": "87cf19b43d06608225b52a79f0e9ef0db4e5d22d56bec275bdc75a0618a04ad1"
+            "sha256": "e8581bc409e08627beed895a18b30e7061978207fc1d0a9f2f0b3727e032a046"
         },
         "pipfile-spec": 6,
         "requires": {
@@ -515,6 +515,15 @@
             ],
             "markers": "python_version >= '3.9'",
             "version": "==0.11.1"
+        },
+        "markdown": {
+            "hashes": [
+                "sha256:9f4d91ed810864ea88a6f32c07ba8bee1346c0cc1f6b1f9f6c822f2a9667d280",
+                "sha256:d2900fe1782bd33bdbbd56859defef70c2e78fc46668f8eb9df3128138f2cb6a"
+            ],
+            "index": "pypi",
+            "markers": "python_version >= '3.9'",
+            "version": "==3.9"
         },
         "openai": {
             "hashes": [

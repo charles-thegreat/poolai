@@ -15,6 +15,7 @@ pytesseract = "*"
 pillow = "*"
 pdf2image = "*"
 pdfminer-six = "*"
+markdown = "*"
 
 [dev-packages]
 

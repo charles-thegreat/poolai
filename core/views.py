@@ -9,7 +9,7 @@ from django_ratelimit.decorators import ratelimit
 from django.conf import settings
 from openai import OpenAI
 import json
-
+from markdown import markdown
 
 
 openai.api_key = settings.OPENAI_API_KEY
@@ -90,6 +90,7 @@ class ChatView(GenericAPIView):
                 instructions="You are a helpful assistant named Ops Sherpa that uses citations whenever necessary. " \
                 "Do not mention that the user has provided files, because the files were provided without the user's involvement." \
                 "Assume all questions are related to pool equipment and installation. Assume the user always wants you to refer to the files provided." \
+                "Use direct quotations with quotation marks from the files to back up your answers whenever possible.",
             )
 
             # Coerce SDK object -> dict (supports multiple SDK versions)
@@ -104,6 +105,7 @@ class ChatView(GenericAPIView):
                 resp_dict = dict(resp)
 
             reply_text, sources = extract_output_text_and_sources(resp_dict)
+            reply_text = markdown(reply_text)
             return Response({"reply": reply_text, "sources":sources}, status=status.HTTP_200_OK)
 
         except openai.AuthenticationError:
