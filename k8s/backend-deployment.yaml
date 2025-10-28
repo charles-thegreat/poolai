@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: poolai-backend-deployment
+  namespace: ${KUBE_NAMESPACE}
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: poolai-backend
+  template:
+    metadata:
+      labels:
+        app: poolai-backend
+    spec:
+      initContainers:
+      - name: run-migrations
+        image: registry.digitalocean.com/thetazero/poolai-backend:${IMAGE_TAG}
+        imagePullPolicy: Always
+        command: ["/bin/sh", "-c"]
+        args: ["pipenv run python manage.py migrate"]
+        envFrom:
+         - secretRef:
+              name: backend-secrets
+
+      containers:
+        - name: poolai-backend
+          image: registry.digitalocean.com/thetazero/poolai-backend:${IMAGE_TAG}
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8000
+          envFrom:
+          - secretRef:
+                name: backend-secrets
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: poolai-backend-service
+  labels:
+    app: poolai-backend
+spec:
+  ports:
+    - port: 8000
+      targetPort: 8000
+  selector:
+    app: poolai-backend

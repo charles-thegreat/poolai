@@ -1,0 +1,125 @@
+stages:
+  - test
+  - compile
+  - build
+  - deploy
+
+#-----------------
+# Global Variables
+#-----------------
+variables:
+  DB_USER: DB_USER
+
+# ---------------------------------------------------------------
+# Workflow: Pipeline triggers only if branch name Matches
+# ---------------------------------------------------------------
+workflow:
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "dev"'
+      variables:
+        ENVIRONMENT: development
+        NAMESPACE: $KUBE_UAT_NS
+        DJANGO_SETTINGS_MODULE: $DEV_DJANGO_SETTINGS_MODULE
+        DB_HOST: $DEV_DB_HOST
+        DB_PORT: $DEV_DB_PORT
+        DB_NAME: $DEV_DB_NAME
+        DB_USER: $DEV_DB_USER
+        DB_PASSWORD: $DEV_DB_PASSWORD
+
+    # - if: '$CI_COMMIT_BRANCH == "main"'
+    #   variables:
+        #add when prod ready
+    - when: never
+  name: 'Pipeline Branch: $CI_COMMIT_REF_NAME'
+
+# ---------------------------------------
+# Test Pipeline Triggers on Push
+# ---------------------------------------
+
+test:
+  stage: test
+  image:
+    name: python:3.12.10
+  environment: testing
+  # tags:
+  #   - saas-linux-large-arm64
+  variables:
+    SETTINGS_MODULE: "core.settings.gitlab_runner"
+    PIPENV_VERBOSITY: -1
+  services:
+    - postgres:15
+  before_script:
+    - python --version
+    - pip install --upgrade pip
+    - pip install pipenv==2024.0.2
+  script:
+    - pipenv install -d 
+    - pipenv run python manage.py test #automatically uses gitlab runner if settings module set
+
+# ----------------------------------------------
+# Compile Stage: Prepare K8s deployment files
+# ----------------------------------------------
+
+generate-k8s-manifests:
+  stage: compile
+  image:
+    name: alpine:latest
+  environment: $ENVIRONMENT
+  artifacts:
+    untracked: true
+    when: on_success
+    expire_in: "365 days"
+    paths:
+      - deployment.yaml
+      - secrets.yaml
+  before_script:
+    - apk add --no-cache gettext
+  script:
+    - envsubst < k8s/secrets.yaml > secrets.yaml
+    - envsubst < k8s/deployment.yaml > deployment.yaml
+
+# ------------------------------------------------
+# Build Stage: Create Docker image for application
+# ------------------------------------------------
+image_build_and_push:
+  stage: build
+  image: 
+    name: docker:28-cli
+  environment: $ENVIRONMENT
+  services:
+    - docker:28-dind
+  # tags:
+  #   - saas-linux-medium-arm64
+  variables:
+    VITE_API_BASE_URL: $VITE_API_BASE_URL
+  artifacts:
+    untracked: true
+    when: on_success
+    expire_in: "365 days"
+    paths:
+      - deployment.yaml
+      - secrets.yaml
+  before_script:
+    - printf "%s" "$DIGITALOCEAN_ACCESS_TOKEN" | docker login -u "$DIGITALOCEAN_USERNAME" --password-stdin registry.digitalocean.com
+  script:
+    - echo "Building and pushing images with IMAGE_TAG"
+    - echo ${IMAGE_TAG}
+    - docker-compose build --build-arg IMAGE_TAG=${IMAGE_TAG} 
+    - docker-compose push
+  retry: 1
+
+# ------------------------------------------------
+# Deploy Stage: Apply Kubernetes manifests
+# ------------------------------------------------
+eks-deploy:
+  stage: deploy
+  environment: $ENVIRONMENT
+  image: 
+    name: bitnami/kubectl:latest
+    entrypoint: ['']
+  script:
+    - kubectl config use-context onpointwarranty/phoenix/eks-agent:phoenix
+    - kubectl apply -f secrets.yaml
+    - kubectl apply -f deployment.yaml
+    - kubectl rollout restart deployment/poolai-backend-deployment -n $NAMESPACE
+    - kubectl rollout restart deployment/poolai-frontend-deployment -n $NAMESPACE

@@ -90,7 +90,9 @@ class ChatView(GenericAPIView):
                 instructions="You are a helpful assistant named Ops Sherpa that uses citations whenever necessary. " \
                 "Do not mention that the user has provided files, because the files were provided without the user's involvement." \
                 "Assume all questions are related to pool equipment and installation. Assume the user always wants you to refer to the files provided." \
-                "Use direct quotations with quotation marks from the files to back up your answers whenever possible.",
+                "Use direct quotations with quotation marks from the files to back up your answers whenever possible." \
+                "Only use markdown formatting in your response." \
+
             )
 
             # Coerce SDK object -> dict (supports multiple SDK versions)
