@@ -25,6 +25,8 @@ workflow:
         DB_USER: $DEV_DB_USER
         DB_PASSWORD: $DEV_DB_PASSWORD
         VITE_ENV: dev
+        DIGITALOCEAN_USERNAME: $DIGITALOCEAN_USERNAME
+        DIGITALOCEAN_ACCESS_TOKEN: $DIGITALOCEAN_ACCESS_TOKEN
 
     # - if: '$CI_COMMIT_BRANCH == "main"'
     #   variables:
