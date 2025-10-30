@@ -111,12 +111,16 @@ image_build_and_push:
 # ------------------------------------------------
 # Deploy Stage: Apply Kubernetes manifests
 # ------------------------------------------------
--deploy:
+deploy:
   stage: deploy
   environment: $ENVIRONMENT
   image: 
     name: bitnami/kubectl:latest
     entrypoint: ['']
+    before_script:
+    - export KUBECONFIG=$KUBE_CONFIG_CLUSTER
+    - echo "config:"
+    - echo $KUBECONFIG
   script:
     - kubectl apply -f secrets.yaml
     - kubectl apply -f deployment.yaml
