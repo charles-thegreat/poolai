@@ -1,0 +1,1 @@
+from core.settings.settings import *  # Import all base settings

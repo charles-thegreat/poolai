@@ -18,13 +18,13 @@ workflow:
     - if: '$CI_COMMIT_BRANCH == "dev"'
       variables:
         ENVIRONMENT: development
-        NAMESPACE: $KUBE_UAT_NS
+        NAMESPACE: $KUBE_DEV_NAMESPACE
         DJANGO_SETTINGS_MODULE: $DEV_DJANGO_SETTINGS_MODULE
         DB_HOST: $DEV_DB_HOST
         DB_PORT: $DEV_DB_PORT
-        DB_NAME: $DEV_DB_NAME
         DB_USER: $DEV_DB_USER
         DB_PASSWORD: $DEV_DB_PASSWORD
+        VITE_ENV: dev
 
     # - if: '$CI_COMMIT_BRANCH == "main"'
     #   variables:
@@ -91,7 +91,7 @@ image_build_and_push:
   # tags:
   #   - saas-linux-medium-arm64
   variables:
-    VITE_API_BASE_URL: $VITE_API_BASE_URL
+    VITE_ENV: $VITE_ENV
   artifacts:
     untracked: true
     when: on_success
