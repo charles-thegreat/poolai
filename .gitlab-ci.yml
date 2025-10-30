@@ -103,9 +103,8 @@ image_build_and_push:
   before_script:
     - printf "%s" "$DIGITALOCEAN_ACCESS_TOKEN" | docker login -u "$DIGITALOCEAN_USERNAME" --password-stdin registry.digitalocean.com
   script:
-    - echo "Building and pushing images with IMAGE_TAG"
-    - echo ${IMAGE_TAG}
-    - docker-compose build --build-arg IMAGE_TAG=${IMAGE_TAG} 
+    - echo "Building and pushing images with IMAGE_TAG=${CI_COMMIT_SHORT_SHA}"
+    - docker-compose build --build-arg IMAGE_TAG=${CI_COMMIT_SHORT_SHA} 
     - docker-compose push
   retry: 1
 
