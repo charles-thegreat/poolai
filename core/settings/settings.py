@@ -41,6 +41,7 @@ SHARED_APPS = (
     # 'drf_spectacular_sidecar',
     'rest_framework',
     'django.contrib.staticfiles',
+    'django_extensions',
 
 )
 

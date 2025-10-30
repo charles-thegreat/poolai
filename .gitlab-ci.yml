@@ -44,7 +44,7 @@ test:
   # tags:
   #   - saas-linux-large-arm64
   variables:
-    SETTINGS_MODULE: "core.settings.gitlab_runner"
+    DJANGO_SETTINGS_MODULE: "core.settings.gitlab_runner"
     PIPENV_VERBOSITY: -1
   services:
     - postgres:15
@@ -54,8 +54,7 @@ test:
     - pip install pipenv==2024.0.2
   script:
     - pipenv install -d 
-    - pipenv run python manage.py test #automatically uses gitlab runner if settings module set
-
+    - pipenv run python manage.py test --settings=core.settings.gitlab_runner
 # ----------------------------------------------
 # Compile Stage: Prepare K8s deployment files
 # ----------------------------------------------
