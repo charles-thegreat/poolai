@@ -21,4 +21,4 @@ COPY . /app/
 
 EXPOSE 8001
 
-CMD ["pipenv", "run", "gunicorn", "--bind", "0.0.0.0:8000", "--access-logfile", "-", "--error-logfile", "-", "core.wsgi:application"]
+CMD ["pipenv", "run", "gunicorn", "--bind", "0.0.0.0:8001", "--access-logfile", "-", "--error-logfile", "-", "core.wsgi:application"]
