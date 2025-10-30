@@ -117,7 +117,7 @@ deploy:
   image: 
     name: bitnami/kubectl:latest
     entrypoint: ['']
-    before_script:
+  before_script:
     - export KUBECONFIG=$KUBE_CONFIG_CLUSTER
     - echo "config:"
     - echo $KUBECONFIG
