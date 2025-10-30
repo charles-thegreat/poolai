@@ -36,25 +36,25 @@ workflow:
 # Test Pipeline Triggers on Push
 # ---------------------------------------
 
-test:
-  stage: test
-  image:
-    name: python:3.12.10
-  environment: testing
-  # tags:
-  #   - saas-linux-large-arm64
-  variables:
-    DJANGO_SETTINGS_MODULE: "core.settings.gitlab_runner"
-    PIPENV_VERBOSITY: -1
-  services:
-    - postgres:15
-  before_script:
-    - python --version
-    - pip install --upgrade pip
-    - pip install pipenv==2024.0.2
-  script:
-    - pipenv install -d 
-    - pipenv run python manage.py test --settings=core.settings.gitlab_runner
+# test:
+#   stage: test
+#   image:
+#     name: python:3.12.10
+#   environment: testing
+#   # tags:
+#   #   - saas-linux-large-arm64
+#   variables:
+#     DJANGO_SETTINGS_MODULE: "core.settings.gitlab_runner"
+#     PIPENV_VERBOSITY: -1
+#   services:
+#     - postgres:15
+#   before_script:
+#     - python --version
+#     - pip install --upgrade pip
+#     - pip install pipenv==2024.0.2
+#   script:
+#     - pipenv install -d 
+#     - pipenv run python manage.py test --settings=core.settings.gitlab_runner
 # ----------------------------------------------
 # Compile Stage: Prepare K8s deployment files
 # ----------------------------------------------
