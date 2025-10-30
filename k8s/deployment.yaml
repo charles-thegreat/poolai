@@ -27,7 +27,7 @@ spec:
           image: registry.digitalocean.com/thetazero/poolai:${CI_COMMIT_SHORT_SHA}
           imagePullPolicy: Always
           ports:
-            - containerPort: 8000
+            - containerPort: 8001
           envFrom:
           - secretRef:
                 name: poolai-secrets
@@ -35,7 +35,7 @@ spec:
           image: registry.digitalocean.com/thetazero/poolai:${CI_COMMIT_SHORT_SHA}
           imagePullPolicy: Always
           ports:
-            - containerPort: 80
+            - containerPort: 81
 ---
 
 apiVersion: v1
@@ -47,8 +47,8 @@ spec:
     app: poolai-frontend
   ports:
     - protocol: TCP
-      port: 80  # the Service port (what the Ingress routes to)
-      targetPort: 80  # the container’s port inside the pod
+      port: 81  # the Service port (what the Ingress routes to)
+      targetPort: 81  # the container’s port inside the pod
 ---
 
 apiVersion: v1
@@ -59,7 +59,7 @@ metadata:
     app: poolai-backend
 spec:
   ports:
-    - port: 8000
-      targetPort: 8000
+    - port: 8001
+      targetPort: 8001
   selector:
     app: poolai-backend
