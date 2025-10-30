@@ -15,7 +15,7 @@ spec:
     spec:
       initContainers:
       - name: run-migrations
-        image: registry.digitalocean.com/thetazero/poolai:${CI_COMMIT_SHORT_SHA}
+        image: registry.digitalocean.com/thetazero/poolai-backend:${CI_COMMIT_SHORT_SHA}
         imagePullPolicy: Always
         command: ["/bin/sh", "-c"]
         args: ["pipenv run python manage.py migrate"]
@@ -24,7 +24,7 @@ spec:
               name: poolai-secrets
       containers:
         - name: poolai-backend
-          image: registry.digitalocean.com/thetazero/poolai:${CI_COMMIT_SHORT_SHA}
+          image: registry.digitalocean.com/thetazero/poolai-backend:${CI_COMMIT_SHORT_SHA}
           imagePullPolicy: Always
           ports:
             - containerPort: 8001
@@ -32,7 +32,7 @@ spec:
           - secretRef:
                 name: poolai-secrets
         - name: poolai-frontend
-          image: registry.digitalocean.com/thetazero/poolai:${CI_COMMIT_SHORT_SHA}
+          image: registry.digitalocean.com/thetazero/poolai-frontend:${CI_COMMIT_SHORT_SHA}
           imagePullPolicy: Always
           ports:
             - containerPort: 81
