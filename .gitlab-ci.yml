@@ -17,7 +17,7 @@ workflow:
   rules:
     - if: '$CI_COMMIT_BRANCH == "dev"'
       variables:
-        ENVIRONMENT: development
+        ENVIRONMENT: dev
         NAMESPACE: $KUBE_DEV_NAMESPACE
         DJANGO_SETTINGS_MODULE: $DEV_DJANGO_SETTINGS_MODULE
         DB_HOST: $DEV_DB_HOST
@@ -110,15 +110,13 @@ image_build_and_push:
 # ------------------------------------------------
 # Deploy Stage: Apply Kubernetes manifests
 # ------------------------------------------------
-eks-deploy:
+-deploy:
   stage: deploy
   environment: $ENVIRONMENT
   image: 
     name: bitnami/kubectl:latest
     entrypoint: ['']
   script:
-    - kubectl config use-context onpointwarranty/phoenix/eks-agent:phoenix
     - kubectl apply -f secrets.yaml
     - kubectl apply -f deployment.yaml
-    - kubectl rollout restart deployment/poolai-backend-deployment -n $NAMESPACE
-    - kubectl rollout restart deployment/poolai-frontend-deployment -n $NAMESPACE
+    - kubectl rollout restart deployment/poolai-deployment -n $NAMESPACE
