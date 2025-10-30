@@ -1,4 +1,5 @@
-FROM python:3.11-slim
+FROM python:3.12-bookworm
+#bookworm needed for psycopg2
 
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
@@ -18,6 +19,6 @@ RUN pipenv install --deploy --ignore-pipfile
 
 COPY . /app/
 
-EXPOSE 8000
+EXPOSE 8001
 
 CMD ["pipenv", "run", "gunicorn", "--bind", "0.0.0.0:8000", "--access-logfile", "-", "--error-logfile", "-", "core.wsgi:application"]
