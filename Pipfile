@@ -18,6 +18,7 @@ pillow = "*"
 pdf2image = "*"
 pdfminer-six = "*"
 markdown = "*"
+gunicorn = "*"
 
 [dev-packages]
 
