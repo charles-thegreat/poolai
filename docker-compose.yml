@@ -1,0 +1,22 @@
+services:
+  poolai-frontend:
+    image: registry.digitalocean.com/thetazero/poolai-frontend:${IMAGE_TAG}
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_ENV: ${VITE_ENV}
+    ports:
+      - "80:80"
+    depends_on:
+      - poolai-backend
+
+  poolai-backend:
+    image: registry.digitalocean.com/thetazero/poolai-backend:${IMAGE_TAG}
+    build:
+      context: .
+      dockerfile: Dockerfile
+    # env_file:
+    #   - .env
+    ports:
+      - "8000:8000"
