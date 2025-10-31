@@ -2,7 +2,10 @@ FROM node:24 as build
 
 # Accept a build argument
 # Set it as an environment variable for the build process
+ARG VITE_ENV
 ENV VITE_ENV=${VITE_ENV}
+RUN echo "Building with Environment: ${VITE_ENV}"
+
 
 
 
@@ -11,7 +14,7 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm install
 #debug
-RUN echo "Building with Environment: ${VITE_ENV}"
+
 COPY . .
 RUN npm run build
 

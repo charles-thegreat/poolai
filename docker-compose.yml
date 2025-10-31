@@ -5,11 +5,9 @@ services:
       context: ./frontend
       dockerfile: Dockerfile
       args:
-        VITE_ENV: ${VITE_ENV}
+        VITE_ENV: ${ENVIRONMENT}
     ports:
       - "81:81"
-    depends_on:
-      - poolai-backend
 
   poolai-backend:
     image: registry.digitalocean.com/thetazero/poolai-backend:${CI_COMMIT_SHORT_SHA}
