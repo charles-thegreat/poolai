@@ -3,7 +3,7 @@ FROM node:24 as build
 # Accept a build argument
 # Set it as an environment variable for the build process
 ARG VITE_ENV
-ENV VITE_ENV=${VITE_ENV}
+ENV VITE_ENV=${ENVIRONMENT}
 RUN echo "Building with Environment: ${VITE_ENV}"
 
 
