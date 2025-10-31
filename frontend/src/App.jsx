@@ -84,13 +84,16 @@ function App() {
       {/* Header */}
       <div className="header">
         <div>
-          <img
-            src="/2510_Optus_Logo_Horizontal_Main.png"
-            alt="Ops Sherpa Logo"
-            className="logo"
-            width={250}
-            height={60}
-          />
+          <picture>
+            <source media="(max-width: 768px)" srcSet="/optus_resin_square_logo.png"  width={60} height={60}/>
+            <img
+              src="/2510_Optus_Logo_Horizontal_Main.png"
+              alt="Ops Sherpa Logo"
+              className="logo"
+              width={250}
+              height={60}
+            />
+          </picture>
         </div>
         <div className="title-container">
           <h1 className="title">Ops Sherpa</h1>

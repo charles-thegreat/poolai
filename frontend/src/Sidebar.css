@@ -1,16 +1,12 @@
-/* Layout wrapper for sidebar + chat */
-.content {
-  display: grid;
-  grid-template-columns: 260px 1fr;
-  gap: 14px;
-  /* height: calc(100vh - 100px); accounts for header height */
-}
+/* ===========================
+   Sidebar.css — mobile-first
+   =========================== */
 
-/* Chat pane stretches and keeps your existing scroll area behavior */
+/* Chat pane flex column and overflow fixes */
 .chat-pane {
   display: flex;
   flex-direction: column;
-  min-width: 0; /* fix overflow */
+  min-width: 0;
   position: relative;
 }
 
@@ -24,7 +20,6 @@
   flex-direction: column;
   gap: 18px;
   overflow: auto;
-  position: sticky;
 }
 
 /* Section headings */
@@ -64,7 +59,6 @@
   text-align: left;
   transition: background 120ms ease, box-shadow 120ms ease, transform 120ms ease;
 }
-
 .role-item:hover,
 .role-item:focus-visible {
   background: var(--clear-btn);
@@ -72,24 +66,12 @@
   transform: translateY(-1px);
   outline: none;
 }
+.role-selected { background: var(--clear-btn); }
 
-.role-selected {
-  background: var(--clear-btn);
-  /* border-color: rgba(0, 102, 255, .25); */
-}
+.role-icon { opacity: .7; }
+.role-icon.active { opacity: 1; }
 
-.role-icon {
-  opacity: .7;
-}
-
-.role-icon.active {
-  opacity: 1;
-}
-
-.role-name {
-  font-size: 13px;
-  font-weight: 600;
-}
+.role-name { font-size: 13px; font-weight: 600; }
 
 .role-badge {
   font-size: 11px;
@@ -99,21 +81,8 @@
   border: 1px solid transparent;
   white-space: nowrap;
 }
-
-.badge-external {
-  background: var(--clear-btn);
-  border-color: #ffd480;
-}
-
-.badge-internal {
-  background: var(--clear-btn);
-  border-color: #bfe3bf;
-}
-
-/* .role-check {
-  font-weight: 700;
-  color: #2b6cb0;
-} */
+.badge-external { background: var(--clear-btn); border-color: #ffd480; }
+.badge-internal { background: var(--clear-btn); border-color: #bfe3bf; }
 
 /* Recent chats */
 .recent-list {
@@ -123,7 +92,6 @@
   display: grid;
   gap: 6px;
 }
-
 .recent-item {
   width: 100%;
   background: var(--bg);
@@ -133,11 +101,7 @@
   text-align: left;
   cursor: default;
 }
-
-.recent-item:hover {
-  background: var(--clear-btn);
-}
-
+.recent-item:hover { background: var(--clear-btn); }
 .recent-meta {
   display: block;
   font-size: 11px;
@@ -145,17 +109,50 @@
   margin-top: 2px;
 }
 
-/* Make the layout stack on small screens */
-@media (max-width: 920px) {
-  .content {
-    grid-template-columns: 1fr;
-    grid-auto-rows: auto;
-    height: auto;
-  }
+/* ====== Mobile/off-canvas pattern (<=1023px) ======
+   Add .is-open to .sidebar and .sidebar-is-open to .app/body in JS */
+@media (max-width: 1023px) {
   .sidebar {
-    order: 0;
+    position: fixed;
+    top: calc(var(--header-height, 60px) + 8px); /* under sticky header */
+    left: 0;
+    width: min(86vw, 360px);
+    max-width: 92vw;
+    height: calc(100dvh - var(--header-height, 60px) - 16px);
+    z-index: 30;
+    transform: translateX(-100%);
+    transition: transform 180ms ease;
+    -webkit-overflow-scrolling: touch;
   }
-  .chat-pane {
-    order: 1;
+  .sidebar.is-open {
+    transform: translateX(0);
+  }
+
+  /* Optional dimming layer */
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 25;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 150ms ease;
+  }
+  .sidebar-is-open .backdrop {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Stack layout parts */
+  .chat-pane { margin-top: 8px; }
+}
+
+/* ====== Desktop grid (>=1024px) ======
+   The grid container lives in App.css, but keep a safety net */
+@media (min-width: 1024px) {
+  .content {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 14px;
   }
 }

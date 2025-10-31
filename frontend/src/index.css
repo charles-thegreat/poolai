@@ -1,40 +1,77 @@
+/* =========================================
+   index.css — mobile-first, safe-area aware
+   ========================================= */
+
 :root {
+  /* Typography */
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
 
+  /* Color scheme hint for UA form controls, etc. */
   color-scheme: light dark;
+
+  /* Default text/background (kept from Vite template) */
   color: rgba(255, 255, 255, 0.87);
   background-color: #242424;
 
+  /* Rendering quality */
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
+  /* Respect notches on iOS when used */
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  /* Fluid type scale (optional) */
+  --step--1: clamp(0.8rem, 0.77rem + 0.15vw, 0.9rem);
+  --step-0:  clamp(1rem, 0.95rem + 0.25vw, 1.1rem);
+  --step-1:  clamp(1.25rem, 1.15rem + 0.6vw, 1.5rem);
+  --step-2:  clamp(1.6rem, 1.4rem + 1.2vw, 2rem);
 }
 
+html {
+  /* Let the app handle layout; keep html simple */
+  min-height: 100%;
+  height: auto;
+  background: inherit; /* App.css already paints bg via variables */
+}
+
+/* IMPORTANT: remove centering to allow the page to grow vertically */
+body {
+  margin: 0;
+  display: flow-root;           /* avoids top-margin collapse */
+  min-width: 320px;
+  min-height: 100dvh;           /* mobile browser chrome aware */
+  height: auto;
+  color: inherit;
+  background: inherit;
+
+  /* Safe-area padding (kept small; App.css adds more where needed) */
+  padding-left: var(--safe-left);
+  padding-right: var(--safe-right);
+}
+
+/* Links */
 a {
   font-weight: 500;
   color: #646cff;
-  text-decoration: inherit;
+  text-decoration: none;
 }
-a:hover {
-  color: #535bf2;
-}
+a:hover { color: #535bf2; }
 
-body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
-}
-
+/* Headings with fluid type */
 h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+  font-size: var(--step-2);
+  line-height: 1.15;
+  margin: 0.2em 0 0.4em;
 }
 
+/* Buttons */
 button {
   border-radius: 8px;
   border: 1px solid transparent;
@@ -45,24 +82,35 @@ button {
   background-color: #1a1a1a;
   cursor: pointer;
   transition: border-color 0.25s;
+  min-height: 44px;            /* mobile tap target */
 }
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
+button:hover { border-color: #646cff; }
+button:focus, button:focus-visible {
   outline: 4px auto -webkit-focus-ring-color;
 }
 
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Light mode adjustments (kept from template) */
 @media (prefers-color-scheme: light) {
   :root {
     color: #213547;
     background-color: #ffffff;
   }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
+  a:hover { color: #747bff; }
+  button { background-color: #f9f9f9; }
+}
+
+/* Small devices: ensure readable base size and wrap long words */
+@media (max-width: 480px) {
+  html { font-size: 16px; }     /* prevent iOS zoom on inputs */
+  body { word-break: break-word; overflow-wrap: anywhere; }
+}
+
+/* Landscape small-height devices: give a bit more breathing room */
+@media (max-height: 600px) and (orientation: landscape) {
+  body { padding-bottom: calc(8px + var(--safe-bottom)); }
 }
