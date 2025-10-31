@@ -93,7 +93,7 @@ image_build_and_push:
   # tags:
   #   - saas-linux-medium-arm64
   variables:
-    VITE_ENV: $VITE_ENV
+    ENVIRONMENT: $ENVIRONMENT
   artifacts:
     untracked: true
     when: on_success
@@ -105,7 +105,7 @@ image_build_and_push:
     - printf "%s" "$DIGITALOCEAN_ACCESS_TOKEN" | docker login -u "$DIGITALOCEAN_USERNAME" --password-stdin registry.digitalocean.com
   script:
     - echo "Building and pushing images with IMAGE_TAG=${CI_COMMIT_SHORT_SHA}"
-    - docker-compose build --build-arg IMAGE_TAG=${CI_COMMIT_SHORT_SHA}  VITE_ENV=$VITE_ENV
+    - docker-compose build --build-arg IMAGE_TAG=${CI_COMMIT_SHORT_SHA}  VITE_ENV=$ENVIRONMENT
     - docker-compose push
   retry: 1
 
