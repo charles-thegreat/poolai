@@ -92,8 +92,6 @@ image_build_and_push:
     - docker:28-dind
   # tags:
   #   - saas-linux-medium-arm64
-  variables:
-    ENVIRONMENT: $ENVIRONMENT
   artifacts:
     untracked: true
     when: on_success
