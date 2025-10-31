@@ -1,6 +1,7 @@
 import os
 import openai
 from rest_framework.generics import GenericAPIView
+from django.views import View
 from rest_framework.response import Response
 from rest_framework import status
 from rest_framework.permissions import AllowAny
@@ -55,6 +56,7 @@ def extract_output_text_and_sources(data: dict):
 
 class ChatView(GenericAPIView):
     permission_classes = [AllowAny]
+    serializer_class = None  # No serializer; manual parsing
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
