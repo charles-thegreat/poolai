@@ -4,8 +4,8 @@
 
 .quick-actions {
   margin: 10px 0 14px;
-  max-width: 80%;
-  padding-left: 8vw;
+  max-width: 90%;
+  padding-left: 4vw;
 }
 
 .quick-actions-title {
@@ -62,7 +62,7 @@
   }
 
   .quick-card-title {
-    font-size: 15px;
+    font-size: 12px;
   }
   .quick-card-text {
     display: none;
