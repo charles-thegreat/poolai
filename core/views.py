@@ -57,18 +57,17 @@ def extract_output_text_and_sources(data: dict):
 class ChatView(GenericAPIView):
     permission_classes = [AllowAny]
     serializer_class = None  # No serializer; manual parsing
+    conversation_id = None  
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        # assumes you've created a client elsewhere; otherwise:
-
         self.client = OpenAI(api_key=settings.OPENAI_API_KEY)
-        # If you already have self.client, keep using that.
         assert hasattr(self, "client"), "self.client must be initialized"
 
     @method_decorator(ratelimit(key='ip', rate='5/m', block=True))
     def post(self, request, *args, **kwargs):
         user_message = (request.data.get("message") or "").strip()
+        previous_response_id = request.data.get("previous_response_id")
         if not user_message:
             return Response(
                 {"error": "Missing or empty 'message' field."},
@@ -82,7 +81,8 @@ class ChatView(GenericAPIView):
 
         try:
             resp = self.client.responses.create(
-                model="gpt-4o-mini",  # swap later when you wire RAG
+                model="gpt-4o-mini",  
+                previous_response_id=previous_response_id,
                 tools=[{
                     "type": "file_search",
                     "max_num_results": 20,
@@ -110,7 +110,9 @@ class ChatView(GenericAPIView):
 
             reply_text, sources = extract_output_text_and_sources(resp_dict)
             reply_text = markdown(reply_text)
-            return Response({"reply": reply_text, "sources":sources}, status=status.HTTP_200_OK)
+            return Response({"reply": reply_text, 
+                             "sources":sources,
+                             "response_id":resp.id}, status=status.HTTP_200_OK)
 
         except openai.AuthenticationError:
             return Response(
