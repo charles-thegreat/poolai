@@ -20,7 +20,6 @@ function App() {
   };
 
   useEffect(() => {
-    console.log('responseId updated:', responseId);
     scrollToBottom();
   }, [messages]);
 
@@ -33,15 +32,11 @@ function App() {
     setIsLoading(true);
 
     try {
-      console.log('Sending message with response ID:', responseId);
       const res = await api.post('/chat/', { message: userMessage.content,
         previous_response_id: responseId
        });
       const { reply, sources, response_id } = res.data || {};
-      console.log('API response:', res.data);
       setResponseId(response_id);
-      console.log('Received response ID:', response_id);
-      console.log('stored resposne id',responseId);
 
       const raw = String(reply ?? '');
       const looksLikeHtml = /<\/?[a-z][\s\S]*>/i.test(raw);
@@ -122,7 +117,6 @@ const clearChat = () => {
         {/* Sidebar on the left */}
         <Sidebar
           onChange={(selectedIds) => {
-            console.log('Selected roles:', selectedIds);
           }}
         />
 
